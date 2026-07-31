@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cangkongosorus 🌷🩷</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'baby-pink': '#FFD1DC',
+                        'pastel-pink': '#FFB6C1',
+                        'cream': '#FFFDD0',
+                        'warm-white': '#FFF5EE',
+                        'lavender': '#E6E6FA',
+                        'peach': '#FFDAB9',
+                        'soft-navy': '#4A5D96',
+                        'light-sky': '#87CEFA',
+                        'light-sage': '#E3F2E1',
+                    },
+                    fontFamily: {
+                        'fredoka': ['Fredoka', 'sans-serif'],
+                        'nunito': ['Nunito', 'sans-serif'],
+                        'handwriting': ['Caveat', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --bg-main: #FFF5EE;
+            --dark-color: #000;
+        }
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-main);
+            color: #4A5D96;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Lily Border Frame around the whole page */
+        .lily-frame {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            border: 12px solid #FFB6C1;
+            border-image: linear-gradient(to right, #ffb6c1, #ffd1dc, #ffb6c1) 1;
+            pointer-events: none;
+            z-index: 90;
+            box-shadow: inset 0 0 15px rgba(255, 182, 193, 0.4);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, .title-font { font-family: 'Fredoka', sans-serif; }
+        .handwriting { font-family: 'Caveat', cursive; }
+
+        /* Utilities */
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.25);
+        }
+
+        .shadow-soft { box-shadow: 0 10px 25px -5px rgba(255, 182, 193, 0.4); }
+        .text-shadow-cute { text-shadow: 2px 2px 0px #FFF, 4px 4px 10px rgba(255, 182, 193, 0.5); }
+
+        /* Polaroid Styles */
+        .polaroid {
+            background: white;
+            padding: 12px 12px 40px 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .polaroid:hover, .polaroid:active {
+            transform: scale(1.02) rotate(0deg) !important;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+            z-index: 10;
+        }
+
+        .washi-tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 80px;
+            height: 25px;
+            background-color: rgba(255, 182, 193, 0.6);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+        
+        .washi-blue { background-color: rgba(135, 206, 250, 0.6); transform: translateX(-50%) rotate(2deg); }
+        .washi-peach { background-color: rgba(255, 218, 185, 0.6); transform: translateX(-50%) rotate(-4deg); }
+        .washi-sage { background-color: rgba(227, 242, 225, 0.8); transform: translateX(-50%) rotate(3deg); }
+
+        /* Background Patterns */
+        .bg-dots { background-image: radial-gradient(#FFB6C1 1px, transparent 1px); background-size: 20px 20px; }
+        .bg-grid { background-size: 40px 40px; background-image: linear-gradient(to right, rgba(255, 182, 193, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 182, 193, 0.15) 1px, transparent 1px); }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-delay { animation: float 6s ease-in-out infinite 2s; }
+        .animate-float-fast { animation: float 4s ease-in-out infinite 1s; }
+        
+        @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+        .animate-spin-slow { animation: spinSlow 8s linear infinite; }
+
+        @keyframes drift {
+            from { transform: translateX(-10vw); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            to { transform: translateX(110vw); opacity: 0; }
+        }
+        .cloud {
+            position: absolute;
+            animation: drift 30s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FFD700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0;
+            animation: popSparkle 1.5s ease-out forwards;
+        }
+
+        @keyframes popSparkle {
+            0% { transform: scale(0) translateY(0) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.5) translateY(-30px) rotate(90deg); opacity: 1; }
+            100% { transform: scale(0) translateY(-60px) rotate(180deg); opacity: 0; }
+        }
+
+        .section-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: translateY(99%);
+            z-index: 10;
+        }
+        
+        .modal-blur { backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); }
+
+        /* UI Overlays */
+        #toast-container {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .toast {
+            background: rgba(255, 255, 255, 0.95);
+            color: #4A5D96;
+            padding: 12px 24px;
+            border-radius: 99px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+            border: 2px solid #FFD1DC;
+            transform: translateY(-20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Music & Collectible UI */
+        .fixed-ui-btn {
+            position: fixed;
+            z-index: 95;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 999px;
+            border: 2px dashed #FFB6C1;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            color: #4A5D96;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        #music-toggle { top: 25px; right: 25px; padding: 10px; gap: 0; }
+        #collectible-ui { top: 75px; right: 25px; padding: 8px 16px; gap: 8px; }
+
+        .collectible-item {
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+        }
+        .collectible-item:active { transform: scale(0.8); }
+
+        .pulse-glow { animation: pulseGlow 2s infinite; }
+        @keyframes pulseGlow {
+            0% { filter: drop-shadow(0 0 2px #FFD700); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 10px #FFD700); transform: scale(1.1) rotate(5deg); }
+            100% { filter: drop-shadow(0 0 2px #FFD700); transform: scale(1); }
+        }
+
+        .mascot-head { width: 80px; height: 80px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); z-index: 5; }
+        .bloom-flower { cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .bloom-flower.bloomed { transform: scale(1.3) rotate(15deg); filter: saturate(1.5) brightness(1.1); }
+
+        /* Letter Styling */
+        .letter-container p {
+            margin-bottom: 1.2rem;
+            color: #5a667d;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+        .letter-container p.handwriting-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: #FF8A80;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .floral-divider {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 1.5rem 0;
+            opacity: 0.85;
+        }
+        .floral-divider span {
+            font-size: 1.2rem;
+            animation: float 4s ease-in-out infinite;
+        }
+        .floral-divider span:nth-child(2) { animation-delay: 1s; }
+        .floral-divider span:nth-child(3) { animation-delay: 2s; }
+
+        /* =========================================
+           MAGICAL NIGHT FLOWER GARDEN CSS
+           ========================================= */
+        #magical-night-garden {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: var(--dark-color);
+            overflow: hidden;
+            perspective: 1000px;
+            position: relative;
+        }
+
+        #magical-night-garden .night {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            filter: blur(0.1vmin);
+            background-image: radial-gradient(ellipse at top, transparent 0%, var(--dark-color)), radial-gradient(ellipse at bottom, var(--dark-color), rgba(145, 233, 255, 0.2)), repeating-linear-gradient(220deg, black 0px, black 19px, transparent 19px, transparent 22px), repeating-linear-gradient(189deg, black 0px, black 19px, transparent 19px, transparent 22px), repeating-linear-gradient(148deg, black 0px, black 19px, transparent 19px, transparent 22px), linear-gradient(90deg, #00fffa, #f0f0f0);
+            z-index: 0;
+        }
+
+        #magical-night-garden .flowers {
+            position: relative;
+            transform: scale(0.9);
+            z-index: 10;
+        }
+
+        .flower {
+            position: absolute;
+            bottom: 10vmin;
+            transform-origin: bottom center;
+            z-index: 10;
+            --fl-speed: 0.8s;
+        }
+        .flower--1 { animation: moving-flower-1 4s linear infinite; }
+        .flower--1 .flower__line { height: 70vmin; animation-delay: 0.3s; }
+        .flower--1 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 1.6s backwards; }
+        .flower--1 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 1.4s backwards; }
+        .flower--1 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.2s backwards; }
+        .flower--1 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1s backwards; }
+        .flower--1 .flower__line__leaf--5 { animation: blooming-leaf-right var(--fl-speed) 1.8s backwards; }
+        .flower--1 .flower__line__leaf--6 { animation: blooming-leaf-left var(--fl-speed) 2s backwards; }
+        
+        .flower--2 { left: 50%; transform: rotate(20deg); animation: moving-flower-2 4s linear infinite; }
+        .flower--2 .flower__line { height: 60vmin; animation-delay: 0.6s; }
+        .flower--2 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 1.9s backwards; }
+        .flower--2 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 1.7s backwards; }
+        .flower--2 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 1.5s backwards; }
+        .flower--2 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.3s backwards; }
+        
+        .flower--3 { left: 50%; transform: rotate(-15deg); animation: moving-flower-3 4s linear infinite; }
+        .flower--3 .flower__line { animation-delay: 0.9s; }
+        .flower--3 .flower__line__leaf--1 { animation: blooming-leaf-right var(--fl-speed) 2.5s backwards; }
+        .flower--3 .flower__line__leaf--2 { animation: blooming-leaf-right var(--fl-speed) 2.3s backwards; }
+        .flower--3 .flower__line__leaf--3 { animation: blooming-leaf-left var(--fl-speed) 2.1s backwards; }
+        .flower--3 .flower__line__leaf--4 { animation: blooming-leaf-left var(--fl-speed) 1.9s backwards; }
+        
+        .flower__leafs { position: relative; animation: blooming-flower 2s backwards; }
+        .flower__leafs--1 { animation-delay: 1.1s; }
+        .flower__leafs--2 { animation-delay: 1.4s; }
+        .flower__leafs--3 { animation-delay: 1.7s; }
+        
+        .flower__leafs::after {
+            content: ""; position: absolute; left: 0; top: 0;
+            transform: translate(-50%, -100%);
+            width: 8vmin; height: 8vmin;
+            background-color: #6bf0ff; filter: blur(10vmin);
+        }
+        
+        .flower__leaf {
+            position: absolute; bottom: 0; left: 50%;
+            width: 8vmin; height: 11vmin;
+            border-radius: 51% 49% 47% 53%/44% 45% 55% 69%;
+            background-color: #a7ffee;
+            background-image: linear-gradient(to top, #54b8aa, #a7ffee);
+            transform-origin: bottom center; opacity: 0.9;
+            box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.5);
+        }
+        
+        .flower__leaf--1 { transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg); }
+        .flower__leaf--2 { transform: translate(-50%, -4%) rotateX(40deg); }
+        .flower__leaf--3 { transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg); }
+        .flower__leaf--4 {
+            width: 8vmin; height: 8vmin;
+            transform-origin: bottom left; border-radius: 4vmin 10vmin 4vmin 4vmin;
+            transform: translate(0%, 18%) rotateX(70deg) rotate(-43deg);
+            background-image: linear-gradient(to top, #39c6d6, #a7ffee);
+            z-index: 1; opacity: 0.8;
+        }
+        
+        .flower__white-circle {
+            position: absolute; left: -3.5vmin; top: -3vmin;
+            width: 9vmin; height: 4vmin; border-radius: 50%; background-color: #fff;
+        }
+        .flower__white-circle::after {
+            content: ""; position: absolute; left: 50%; top: 45%;
+            transform: translate(-50%, -50%); width: 60%; height: 60%; border-radius: inherit;
+            background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(67.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(112.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(112.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(22.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(22.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(157.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(67.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), repeating-linear-gradient(67.5deg, rgba(0, 0, 0, 0.03) 0px, rgba(0, 0, 0, 0.03) 1px, transparent 1px, transparent 12px), linear-gradient(90deg, #ffeb12, #ffce00);
+        }
+        
+        .flower__line {
+            height: 55vmin; width: 1.5vmin;
+            background-image: linear-gradient(to left, rgba(0, 0, 0, 0.2), transparent, rgba(255, 255, 255, 0.2)), linear-gradient(to top, transparent 10%, #14757a, #39c6d6);
+            box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5);
+            animation: grow-flower-tree 4s backwards;
+        }
+        
+        .flower__line__leaf {
+            --w: 7vmin; --h: calc(var(--w) + 2vmin);
+            position: absolute; top: 20%; left: 90%;
+            width: var(--w); height: var(--h);
+            border-top-right-radius: var(--h); border-bottom-left-radius: var(--h);
+            background-image: linear-gradient(to top, rgba(20, 117, 122, 0.4), #39c6d6);
+        }
+        .flower__line__leaf--1 { transform: rotate(70deg) rotateY(30deg); }
+        .flower__line__leaf--2 { top: 45%; transform: rotate(70deg) rotateY(30deg); }
+        .flower__line__leaf--3, .flower__line__leaf--4, .flower__line__leaf--6 {
+            border-top-right-radius: 0; border-bottom-left-radius: 0;
+            border-top-left-radius: var(--h); border-bottom-right-radius: var(--h);
+            left: -460%; top: 12%; transform: rotate(-70deg) rotateY(30deg);
+        }
+        .flower__line__leaf--4 { top: 40%; }
+        .flower__line__leaf--5 { top: 0; transform-origin: left; transform: rotate(70deg) rotateY(30deg) scale(0.6); }
+        .flower__line__leaf--6 { top: -2%; left: -450%; transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0.6); }
+        
+        .flower__light {
+            position: absolute; bottom: 0vmin; width: 1vmin; height: 1vmin;
+            background-color: #fffb00; border-radius: 50%; filter: blur(0.2vmin);
+            animation: light-ans 4s linear infinite backwards;
+        }
+        .flower__light:nth-child(odd) { background-color: #23f0ff; }
+        .flower__light--1 { left: -2vmin; animation-delay: 1s; }
+        .flower__light--2 { left: 3vmin; animation-delay: 0.5s; }
+        .flower__light--3 { left: -6vmin; animation-delay: 0.3s; }
+        .flower__light--4 { left: 6vmin; animation-delay: 0.9s; }
+        .flower__light--5 { left: -1vmin; animation-delay: 1.5s; }
+        .flower__light--6 { left: -4vmin; animation-delay: 3s; }
+        .flower__light--7 { left: 3vmin; animation-delay: 2s; }
+        .flower__light--8 { left: -6vmin; animation-delay: 3.5s; }
+        
+        .flower__grass {
+            --c: #159faa; --line-w: 1.5vmin;
+            position: absolute; bottom: 12vmin; left: -7vmin;
+            display: flex; flex-direction: column; align-items: flex-end;
+            z-index: 20; transform-origin: bottom center; transform: rotate(-48deg) rotateY(40deg);
+        }
+        .flower__grass--1 { animation: moving-grass 2s linear infinite; }
+        .flower__grass--2 {
+            left: 2vmin; bottom: 10vmin;
+            transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg);
+            opacity: 0.8; z-index: 0; animation: moving-grass--2 1.5s linear infinite;
+        }
+        .flower__grass--top {
+            width: 7vmin; height: 10vmin; border-top-right-radius: 100%;
+            border-right: var(--line-w) solid var(--c); transform-origin: bottom center; transform: rotate(-2deg);
+        }
+        .flower__grass--bottom {
+            margin-top: -2px; width: var(--line-w); height: 25vmin;
+            background-image: linear-gradient(to top, transparent, var(--c));
+        }
+        .flower__grass__leaf {
+            --size: 10vmin; position: absolute; width: calc(var(--size) * 2.1); height: var(--size);
+            border-top-left-radius: var(--size); border-top-right-radius: var(--size);
+            background-image: linear-gradient(to top, transparent, transparent 30%, var(--c)); z-index: 100;
+        }
+        .flower__grass__leaf--1 { top: -6%; left: 30%; --size: 6vmin; transform: rotate(-20deg); animation: growing-grass-ans--1 2s 2.6s backwards; }
+        @keyframes growing-grass-ans--1 { 0% { transform-origin: bottom left; transform: rotate(-20deg) scale(0); } }
+        .flower__grass__leaf--2 { top: -5%; left: -110%; --size: 6vmin; transform: rotate(10deg); animation: growing-grass-ans--2 2s 2.4s linear backwards; }
+        @keyframes growing-grass-ans--2 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+        .flower__grass__leaf--3 { top: 5%; left: 60%; --size: 8vmin; transform: rotate(-18deg) rotateX(-20deg); animation: growing-grass-ans--3 2s 2.2s linear backwards; }
+        @keyframes growing-grass-ans--3 { 0% { transform-origin: bottom left; transform: rotate(-18deg) rotateX(-20deg) scale(0); } }
+        .flower__grass__leaf--4 { top: 6%; left: -135%; --size: 8vmin; transform: rotate(2deg); animation: growing-grass-ans--4 2s 2s linear backwards; }
+        @keyframes growing-grass-ans--4 { 0% { transform-origin: bottom right; transform: rotate(2deg) scale(0); } }
+        .flower__grass__leaf--5 { top: 20%; left: 60%; --size: 10vmin; transform: rotate(-24deg) rotateX(-20deg); animation: growing-grass-ans--5 2s 1.8s linear backwards; }
+        @keyframes growing-grass-ans--5 { 0% { transform-origin: bottom left; transform: rotate(-24deg) rotateX(-20deg) scale(0); } }
+        .flower__grass__leaf--6 { top: 22%; left: -180%; --size: 10vmin; transform: rotate(10deg); animation: growing-grass-ans--6 2s 1.6s linear backwards; }
+        @keyframes growing-grass-ans--6 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+        .flower__grass__leaf--7 { top: 39%; left: 70%; --size: 10vmin; transform: rotate(-10deg); animation: growing-grass-ans--7 2s 1.4s linear backwards; }
+        @keyframes growing-grass-ans--7 { 0% { transform-origin: bottom left; transform: rotate(-10deg) scale(0); } }
+        .flower__grass__leaf--8 { top: 40%; left: -215%; --size: 11vmin; transform: rotate(10deg); animation: growing-grass-ans--8 2s 1.2s linear backwards; }
+        @keyframes growing-grass-ans--8 { 0% { transform-origin: bottom right; transform: rotate(10deg) scale(0); } }
+        
+        .flower__grass__overlay { position: absolute; top: -10%; right: 0%; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); filter: blur(1.5vmin); z-index: 100; }
+        
+        .flower__g-long {
+            --w: 2vmin; --h: 6vmin; --c: #159faa;
+            position: absolute; bottom: 10vmin; left: -3vmin; transform-origin: bottom center;
+            transform: rotate(-30deg) rotateY(-20deg); display: flex; flex-direction: column; align-items: flex-end;
+            animation: flower-g-long-ans 3s linear infinite;
+        }
+        @keyframes flower-g-long-ans { 0%, 100% { transform: rotate(-30deg) rotateY(-20deg); } 50% { transform: rotate(-32deg) rotateY(-20deg); } }
+        .flower__g-long__top { top: calc(var(--h) * -1); width: calc(var(--w) + 1vmin); height: var(--h); border-top-right-radius: 100%; border-right: 0.7vmin solid var(--c); transform: translate(-0.7vmin, 1vmin); }
+        .flower__g-long__bottom { width: var(--w); height: 50vmin; transform-origin: bottom center; background-image: linear-gradient(to top, transparent 30%, var(--c)); box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.5); clip-path: polygon(35% 0, 65% 1%, 100% 100%, 0% 100%); }
+        
+        .flower__g-right { position: absolute; bottom: 6vmin; left: -2vmin; transform-origin: bottom left; transform: rotate(20deg); }
+        .flower__g-right .leaf { width: 30vmin; height: 50vmin; border-top-left-radius: 100%; border-left: 2vmin solid #079097; background-image: linear-gradient(to bottom, transparent, var(--dark-color) 60%); -webkit-mask-image: linear-gradient(to top, transparent 30%, #079097 60%); }
+        .flower__g-right--1 { animation: flower-g-right-ans 2.5s linear infinite; }
+        .flower__g-right--2 { left: 5vmin; transform: rotateY(-180deg); animation: flower-g-right-ans--2 3s linear infinite; }
+        .flower__g-right--2 .leaf { height: 75vmin; filter: blur(0.3vmin); opacity: 0.8; }
+        @keyframes flower-g-right-ans { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(24deg) rotateX(-20deg); } }
+        @keyframes flower-g-right-ans--2 { 0%, 100% { transform: rotateY(-180deg) rotate(0deg) rotateX(-20deg); } 50% { transform: rotateY(-180deg) rotate(6deg) rotateX(-20deg); } }
+        
+        .flower__g-front { position: absolute; bottom: 6vmin; left: 2.5vmin; z-index: 100; transform-origin: bottom center; transform: rotate(-28deg) rotateY(30deg) scale(1.04); animation: flower__g-front-ans 2s linear infinite; }
+        @keyframes flower__g-front-ans { 0%, 100% { transform: rotate(-28deg) rotateY(30deg) scale(1.04); } 50% { transform: rotate(-35deg) rotateY(40deg) scale(1.04); } }
+        .flower__g-front__line { width: 0.3vmin; height: 20vmin; background-image: linear-gradient(to top, transparent, #079097, transparent 100%); position: relative; }
+        .flower__g-front__leaf-wrapper { position: absolute; top: 0; left: 0; transform-origin: bottom left; transform: rotate(10deg); }
+        .flower__g-front__leaf-wrapper:nth-child(even) { left: 0vmin; transform: rotateY(-180deg) rotate(5deg); animation: flower__g-front__leaf-left-ans 1s ease-in backwards; }
+        .flower__g-front__leaf-wrapper:nth-child(odd) { animation: flower__g-front__leaf-ans 1s ease-in backwards; }
+        .flower__g-front__leaf-wrapper--1 { top: -8vmin; transform: scale(0.7); animation: flower__g-front__leaf-ans 1s 5.5s ease-in backwards !important; }
+        .flower__g-front__leaf-wrapper--2 { top: -8vmin; transform: rotateY(-180deg) scale(0.7) !important; animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important; }
+        .flower__g-front__leaf-wrapper--3 { top: -3vmin; animation: flower__g-front__leaf-ans 1s 4.6s ease-in backwards; }
+        .flower__g-front__leaf-wrapper--4 { top: -3vmin; transform: rotateY(-180deg) scale(0.9) !important; animation: flower__g-front__leaf-left-ans-2 1s 4.6s ease-in backwards !important; }
+        @keyframes flower__g-front__leaf-left-ans-2 { 0% { transform: rotateY(-180deg) scale(0); } }
+        .flower__g-front__leaf-wrapper--5, .flower__g-front__leaf-wrapper--6 { top: 2vmin; }
+        .flower__g-front__leaf-wrapper--7, .flower__g-front__leaf-wrapper--8 { top: 6.5vmin; }
+        .flower__g-front__leaf-wrapper--2 { animation-delay: 5.2s !important; }
+        .flower__g-front__leaf-wrapper--3 { animation-delay: 4.9s !important; }
+        .flower__g-front__leaf-wrapper--5 { animation-delay: 4.3s !important; }
+        .flower__g-front__leaf-wrapper--6 { animation-delay: 4.1s !important; }
+        .flower__g-front__leaf-wrapper--7 { animation-delay: 3.8s !important; }
+        .flower__g-front__leaf-wrapper--8 { animation-delay: 3.5s !important; }
+        @keyframes flower__g-front__leaf-ans { 0% { transform: rotate(10deg) scale(0); } }
+        @keyframes flower__g-front__leaf-left-ans { 0% { transform: rotateY(-180deg) rotate(5deg) scale(0); } }
+        .flower__g-front__leaf { width: 10vmin; height: 10vmin; border-radius: 100% 0% 0% 100%/100% 100% 0% 0%; box-shadow: inset 0 2px 1vmin rgba(44, 238, 252, 0.2); background-image: linear-gradient(to bottom left, transparent, var(--dark-color)), linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent); -webkit-mask-image: linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent); mask-image: linear-gradient(to bottom right, #159faa 50%, transparent 50%, transparent); }
+        
+        .flower__g-fr { position: absolute; bottom: -4vmin; left: vmin; transform-origin: bottom left; z-index: 10; animation: flower__g-fr-ans 2s linear infinite; }
+        @keyframes flower__g-fr-ans { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(4deg); } }
+        .flower__g-fr .leaf { width: 30vmin; height: 50vmin; border-top-left-radius: 100%; border-left: 2vmin solid #079097; -webkit-mask-image: linear-gradient(to top, transparent 25%, #079097 50%); position: relative; z-index: 1; }
+        .flower__g-fr__leaf { position: absolute; top: 0; left: 0; width: 10vmin; height: 10vmin; border-radius: 100% 0% 0% 100%/100% 100% 0% 0%; box-shadow: inset 0 2px 1vmin rgba(44, 238, 252, 0.2); background-image: linear-gradient(to bottom left, transparent, var(--dark-color) 98%), linear-gradient(to bottom right, #23f0ff 45%, transparent 50%, transparent); -webkit-mask-image: linear-gradient(135deg, #159faa 40%, transparent 50%, transparent); }
+        .flower__g-fr__leaf--1 { left: 20vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-1 0.5s 5.2s linear backwards; }
+        @keyframes flower__g-fr-leaft-ans-1 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+        .flower__g-fr__leaf--2 { left: 12vmin; top: -7vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 5s linear backwards; }
+        .flower__g-fr__leaf--3 { left: 15vmin; top: 6vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.5s 4.8s linear backwards; }
+        .flower__g-fr__leaf--4 { left: 6vmin; top: -2vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 4.6s linear backwards; }
+        .flower__g-fr__leaf--5 { left: 10vmin; top: 14vmin; transform: rotate(55deg); animation: flower__g-fr-leaft-ans-5 0.5s 4.4s linear backwards; }
+        @keyframes flower__g-fr-leaft-ans-5 { 0% { transform-origin: left; transform: rotate(55deg) scale(0); } }
+        .flower__g-fr__leaf--6 { left: 0vmin; top: 6vmin; transform: rotate(25deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-6 0.5s 4.2s linear backwards; }
+        @keyframes flower__g-fr-leaft-ans-6 { 0% { transform-origin: right; transform: rotate(25deg) rotateY(-180deg) scale(0); } }
+        .flower__g-fr__leaf--7 { left: 5vmin; top: 22vmin; transform: rotate(45deg); animation: flower__g-fr-leaft-ans-7 0.5s 4s linear backwards; }
+        @keyframes flower__g-fr-leaft-ans-7 { 0% { transform-origin: left; transform: rotate(45deg) scale(0); } }
+        .flower__g-fr__leaf--8 { left: -4vmin; top: 15vmin; transform: rotate(15deg) rotateY(-180deg); animation: flower__g-fr-leaft-ans-8 0.5s 3.8s linear backwards; }
+        @keyframes flower__g-fr-leaft-ans-8 { 0% { transform-origin: right; transform: rotate(15deg) rotateY(-180deg) scale(0); } }
+        
+        .long-g { position: absolute; bottom: 25vmin; left: -42vmin; transform-origin: bottom left; }
+        .long-g--1 { bottom: 0vmin; transform: scale(0.8) rotate(-5deg); }
+        .long-g--1 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+        .long-g--1 .leaf--1 { --w: 5vmin; --h: 60vmin; left: -2vmin; transform: rotate(3deg) rotateY(-180deg); }
+        .long-g--2, .long-g--3 { bottom: -3vmin; left: -35vmin; transform-origin: center; transform: scale(0.6) rotateX(60deg); }
+        .long-g--2 .leaf, .long-g--3 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; }
+        .long-g--2 .leaf--1, .long-g--3 .leaf--1 { left: -1vmin; transform: rotateY(-180deg); }
+        .long-g--3 { left: -17vmin; bottom: 0vmin; }
+        .long-g--3 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 40%, #079097 80%) !important; }
+        .long-g--4 { left: 25vmin; bottom: -3vmin; transform-origin: center; transform: scale(0.6) rotateX(60deg); }
+        .long-g--4 .leaf { -webkit-mask-image: linear-gradient(to top, transparent 50%, #079097 80%) !important; }
+        .long-g--5 { left: 42vmin; bottom: 0vmin; transform: scale(0.8) rotate(2deg); }
+        .long-g--6 { left: 0vmin; bottom: -20vmin; z-index: 100; filter: blur(0.3vmin); transform: scale(0.8) rotate(2deg); }
+        .long-g--7 { left: 35vmin; bottom: 20vmin; z-index: -1; filter: blur(0.3vmin); transform: scale(0.6) rotate(2deg); opacity: 0.7; }
+        .long-g .leaf { --w: 15vmin; --h: 40vmin; --c: #1aaa15; position: absolute; bottom: 0; width: var(--w); height: var(--h); border-top-left-radius: 100%; border-left: 2vmin solid var(--c); -webkit-mask-image: linear-gradient(to top, transparent 20%, var(--dark-color)); transform-origin: bottom center; }
+        .long-g .leaf--0 { left: 2vmin; animation: leaf-ans-1 4s linear infinite; }
+        .long-g .leaf--1 { --w: 5vmin; --h: 60vmin; animation: leaf-ans-1 4s linear infinite; }
+        .long-g .leaf--2 { --w: 10vmin; --h: 40vmin; left: -0.5vmin; bottom: 5vmin; transform-origin: bottom left; transform: rotateY(-180deg); animation: leaf-ans-2 3s linear infinite; }
+        .long-g .leaf--3 { --w: 5vmin; --h: 30vmin; left: -1vmin; bottom: 3.2vmin; transform-origin: bottom left; transform: rotate(-10deg) rotateY(-180deg); animation: leaf-ans-3 3s linear infinite; }
+        
+        @keyframes leaf-ans-1 { 0%, 100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.1); } }
+        @keyframes leaf-ans-2 { 0%, 100% { transform: rotateY(-180deg) rotate(5deg); } 50% { transform: rotateY(-180deg) rotate(0deg) scale(1.1); } }
+        @keyframes leaf-ans-3 { 0%, 100% { transform: rotate(-10deg) rotateY(-180deg); } 50% { transform: rotate(-20deg) rotateY(-180deg); } }
+        
+        .grow-ans { animation: grow-ans 2s var(--d) backwards; }
+        @keyframes grow-ans { 0% { transform: scale(0); opacity: 0; } }
+        @keyframes light-ans { 0% { opacity: 0; transform: translateY(0vmin); } 25% { opacity: 1; transform: translateY(-5vmin) translateX(-2vmin); } 50% { opacity: 1; transform: translateY(-15vmin) translateX(2vmin); filter: blur(0.2vmin); } 75% { transform: translateY(-20vmin) translateX(-2vmin); filter: blur(0.2vmin); } 100% { transform: translateY(-30vmin); opacity: 0; filter: blur(1vmin); } }
+        @keyframes moving-flower-1 { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-2deg); } }
+        @keyframes moving-flower-2 { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(14deg); } }
+        @keyframes moving-flower-3 { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(-20deg) rotateY(-10deg); } }
+        @keyframes blooming-leaf-right { 0% { transform-origin: left; transform: rotate(70deg) rotateY(30deg) scale(0); } }
+        @keyframes blooming-leaf-left { 0% { transform-origin: right; transform: rotate(-70deg) rotateY(30deg) scale(0); } }
+        @keyframes grow-flower-tree { 0% { height: 0; border-radius: 1vmin; } }
+        @keyframes blooming-flower { 0% { transform: scale(0); } }
+        @keyframes moving-grass { 0%, 100% { transform: rotate(-48deg) rotateY(40deg); } 50% { transform: rotate(-50deg) rotateY(40deg); } }
+        @keyframes moving-grass--2 { 0%, 100% { transform: scale(0.5) rotate(75deg) rotateX(10deg) rotateY(-200deg); } 50% { transform: scale(0.5) rotate(79deg) rotateX(10deg) rotateY(-200deg); } }
+        
+        .growing-grass { animation: growing-grass-ans 1s 2s backwards; }
+        @keyframes growing-grass-ans { 0% { transform: scale(0); } }
+        
+        #magical-night-garden.not-loaded * { animation-play-state: paused !important; }
+
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-soft-navy">
+
+    <!-- Lily Frame Border around the Page -->
+    <div class="lily-frame"></div>
+
+    <!-- Background Audio Element -->
+    <audio id="bgMusic" loop src="assets/song.mp3"></audio>
+
+    <!-- UI Overlays -->
+    <div id="toast-container"></div>
+    
+    <!-- Music Player Toggle -->
+    <div id="music-toggle" class="fixed-ui-btn opacity-0 translate-y-[-20px]" onclick="toggleMusic()">
+        <svg id="music-icon" class="w-6 h-6 text-pastel-pink animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+        </svg>
+    </div>
+
+    <!-- Collectible UI -->
+    <div id="collectible-ui" class="fixed-ui-btn opacity-0 translate-y-[-20px]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFD700" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="#E6BE00" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        <span id="star-count">0/5</span>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <main id="app-container" class="relative w-full h-full">
+
+        <!-- ==============================================
+             SECTION 1: HERO / OPENING SCENE
+             ============================================== -->
+        <section id="hero" class="relative w-full h-[100dvh] flex flex-col items-center justify-center bg-gradient-to-b from-light-sky via-baby-pink to-warm-white overflow-hidden">
+            <svg class="cloud" style="top: 15%; width: 120px; animation-duration: 40s;" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 17.5C4.01472 17.5 2 15.4853 2 13C2 10.5147 4.01472 8.5 6.5 8.5C6.83759 8.5 7.1664 8.53723 7.48161 8.60811C8.28318 5.48003 11.1444 3 14.5 3C18.6421 3 22 6.35786 22 10.5C22 10.8267 21.9791 11.1485 21.9388 11.4636C22.5694 12.0628 23 12.9234 23 13.875C23 15.877 21.377 17.5 19.375 17.5H6.5Z" opacity="0.8"/></svg>
+            <svg class="cloud" style="top: 30%; width: 160px; animation-duration: 55s; animation-delay: -10s;" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 17.5C4.01472 17.5 2 15.4853 2 13C2 10.5147 4.01472 8.5 6.5 8.5C6.83759 8.5 7.1664 8.53723 7.48161 8.60811C8.28318 5.48003 11.1444 3 14.5 3C18.6421 3 22 6.35786 22 10.5C22 10.8267 21.9791 11.1485 21.9388 11.4636C22.5694 12.0628 23 12.9234 23 13.875C23 15.877 21.377 17.5 19.375 17.5H6.5Z" opacity="0.6"/></svg>
+
+            <div id="hero-content" class="relative z-10 flex flex-col items-center text-center px-6 mt-[-10vh]">
+                <div class="flex justify-center gap-4 mb-6 relative w-full h-16">
+                    <svg class="mascot-head animate-float absolute left-[15%] bottom-0" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#FFB067"/><circle cx="50" cy="50" r="35" fill="#FFE0B2"/><circle cx="35" cy="45" r="4" fill="#5D4037"/><circle cx="65" cy="45" r="4" fill="#5D4037"/><path d="M45 55 Q50 60 55 55" fill="none" stroke="#5D4037" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="52" r="3" fill="#D84315"/><circle cx="25" cy="55" r="6" fill="#FF8A80" opacity="0.6"/><circle cx="75" cy="55" r="6" fill="#FF8A80" opacity="0.6"/><path d="M 30 25 Q 35 15 45 20" stroke="#FFB067" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+                    <svg class="mascot-head animate-float-delay absolute left-[40%] bottom-[-10px]" viewBox="0 0 100 100"><rect x="20" y="30" width="60" height="55" rx="25" fill="#A1887F"/><rect x="25" y="25" width="15" height="15" rx="5" fill="#8D6E63"/><rect x="60" y="25" width="15" height="15" rx="5" fill="#8D6E63"/><path d="M 30 50 Q 35 48 40 50" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/><path d="M 60 50 Q 65 48 70 50" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/><rect x="42" y="58" width="16" height="8" rx="4" fill="#3E2723"/><path d="M 50 66 L 50 72 M 45 72 Q 50 75 55 72" fill="none" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="60" r="5" fill="#FFAB91" opacity="0.5"/><circle cx="72" cy="60" r="5" fill="#FFAB91" opacity="0.5"/></svg>
+                    <svg class="mascot-head animate-float-fast absolute right-[15%] bottom-0" viewBox="0 0 100 100"><circle cx="25" cy="30" r="15" fill="#8D6E63"/><circle cx="75" cy="30" r="15" fill="#8D6E63"/><circle cx="50" cy="55" r="40" fill="#BCAAA4"/><circle cx="50" cy="65" r="18" fill="#EFEBE9"/><circle cx="35" cy="48" r="4" fill="#3E2723"/><circle cx="65" cy="48" r="4" fill="#3E2723"/><circle cx="50" cy="60" r="5" fill="#3E2723"/><path d="M 45 68 Q 50 73 55 68" fill="none" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="55" r="7" fill="#F48FB1" opacity="0.6"/><circle cx="72" cy="55" r="7" fill="#F48FB1" opacity="0.6"/></svg>
+                </div>
+
+                <h1 class="text-5xl md:text-6xl text-white text-shadow-cute mb-4 tracking-wide pt-4">Cangkongosorus</h1>
+                <p class="font-nunito text-lg text-soft-navy bg-white/40 backdrop-blur-sm px-6 py-3 rounded-full shadow-soft mb-10 max-w-xs font-semibold">
+                    A tiny little place made to celebrate the first day of August. 🌸
+                </p>
+                
+                <button id="start-btn" class="bg-pastel-pink text-white font-fredoka text-xl py-4 px-12 rounded-full shadow-[0_8px_0_#e89ba7] hover:shadow-[0_6px_0_#e89ba7] hover:translate-y-[2px] active:shadow-none active:translate-y-[8px] transition-all duration-150 relative overflow-hidden group">
+                    <span class="relative z-10 flex items-center gap-2">
+                        Start <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </span>
+                </button>
+            </div>
+
+            <div class="section-divider">
+                <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 120L48 105C96 90 192 60 288 55C384 50 480 70 576 80C672 90 768 90 864 80C960 70 1056 50 1152 45C1248 40 1344 50 1392 55L1440 60V120H1392C1344 120 1248 120 1152 120C1056 120 960 120 864 120C768 120 672 120 576 120C480 120 384 120 288 120C192 120 96 120 48 120H0Z" fill="#FFF5EE"/></svg>
+            </div>
+        </section>
+
+        <!-- ==============================================
+             JOURNEY SECTIONS
+             ============================================== -->
+        <div id="journey" class="hidden">
+            
+            <!-- SECTION: Welcome Garden -->
+            <section id="welcome-garden" class="py-20 px-6 relative bg-warm-white">
+                <div class="max-w-md mx-auto text-center reveal-elem">
+                    <h2 class="text-3xl text-pastel-pink mb-4">Welcome to the Garden!</h2>
+                    <p class="text-lg text-gray-600 mb-8 font-medium">
+                        Take a gentle stroll. Tap the flowers to see them bloom. Enjoy the little things today. 🌿
+                    </p>
+                    
+                    <div class="flex justify-center gap-6 mt-8 flex-wrap">
+                        <svg class="bloom-flower w-16 h-16" viewBox="0 0 100 100" onclick="playChime(); this.classList.add('bloomed')">
+                            <circle cx="50" cy="50" r="15" fill="#FFE082" class="animate-pulse"/>
+                            <path d="M50 35 C60 15, 80 15, 65 35 Z" fill="#F48FB1" /><path d="M50 65 C60 85, 80 85, 65 65 Z" fill="#F48FB1" /><path d="M35 50 C15 40, 15 20, 35 35 Z" fill="#F48FB1" transform="rotate(45 35 50)" /><path d="M65 50 C85 60, 85 80, 65 65 Z" fill="#F48FB1" transform="rotate(45 65 50)" /><path d="M35 50 C15 60, 15 80, 35 65 Z" fill="#F48FB1" transform="rotate(-45 35 50)" /><path d="M65 50 C85 40, 85 20, 65 35 Z" fill="#F48FB1" transform="rotate(-45 65 50)" />
+                        </svg>
+                        <svg class="collectible-item pulse-glow w-12 h-12 mt-4" data-id="1" viewBox="0 0 24 24" fill="#FFD700" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="#E6BE00" stroke-width="1"/>
+                        </svg>
+                        <svg class="bloom-flower w-16 h-16" viewBox="0 0 100 100" onclick="playChime(); this.classList.add('bloomed')">
+                             <path d="M50 80 Q 50 50 30 20 Q 50 30 70 20 Q 50 50 50 80" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/><path d="M50 80 Q 30 60 10 50 Q 30 40 50 80" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/><path d="M50 80 Q 70 60 90 50 Q 70 40 50 80" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/><circle cx="50" cy="55" r="5" fill="#FFE082"/>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Favorite Things -->
+            <section id="cute-cafe" class="py-24 px-6 bg-cream relative overflow-hidden bg-dots">
+                <div class="absolute top-0 left-0 w-full overflow-hidden leading-none transform rotate-180">
+                    <svg viewBox="0 0 1440 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20L48 15C96 10 192 0 288 0C384 0 480 10 576 15C672 20 768 20 864 15C960 10 1056 0 1152 0C1248 0 1344 10 1392 15L1440 20V40H1392C1344 40 1248 40 1152 40C1056 40 960 40 864 40C768 40 672 40 576 40C480 40 384 40 288 40C192 40 96 40 48 40H0Z" fill="#FFF5EE"/></svg>
+                </div>
+
+                <div class="max-w-md mx-auto reveal-elem">
+                    <div class="glassmorphism rounded-3xl p-8 relative">
+                        <div class="absolute -top-10 -right-4 w-24 h-24 bg-pastel-pink rounded-full opacity-50 blur-xl"></div>
+                        <div class="absolute -bottom-10 -left-4 w-32 h-32 bg-light-sky rounded-full opacity-40 blur-xl"></div>
+                        
+                        <h2 class="text-3xl text-soft-navy mb-6 text-center">Randogs?</h2>
+                        <ul class="space-y-4 font-semibold text-gray-600 text-lg">
+                            <li class="flex items-center gap-3"><span class="text-2xl">🩷</span> Pink drinks & sweet pastries</li>
+                            <li class="flex items-center gap-3"><span class="text-2xl">🐈</span> Soft cats & soft Lye HAHA</li>
+                            <li class="flex items-center gap-3"><span class="text-2xl">🤩</span> Quiet studying & Quiet rage baiting</li>
+                            <li class="flex items-center gap-3"><span class="text-2xl">🌸</span> Beautiful lilies</li>
+                            <li class="flex items-center gap-3"><span class="text-2xl">🧸</span> Warm plushies & family time</li>
+                        </ul>
+                        
+                        <div class="flex justify-end mt-4">
+                            <svg class="collectible-item pulse-glow w-10 h-10" data-id="2" viewBox="0 0 24 24" fill="#FFD700" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="#E6BE00" stroke-width="1"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Interactive Scrapbook -->
+            <section id="interactive-scrapbook" class="py-24 px-4 bg-baby-pink relative bg-grid shadow-inner">
+                <div class="absolute top-0 left-0 w-full overflow-hidden leading-none transform rotate-180">
+                    <svg viewBox="0 0 1440 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20L48 15C96 10 192 0 288 0C384 0 480 10 576 15C672 20 768 20 864 15C960 10 1056 0 1152 0C1248 0 1344 10 1392 15L1440 20V40H1392C1344 40 1248 40 1152 40C1056 40 960 40 864 40C768 40 672 40 576 40C480 40 384 40 288 40C192 40 96 40 48 40H0Z" fill="#FFFDD0"/></svg>
+                </div>
+
+                <div class="max-w-lg mx-auto">
+                    <div class="text-center mb-12 reveal-elem">
+                        <h2 class="text-4xl text-white text-shadow-cute mb-2">Memory Pages</h2>
+                        <div class="inline-block transform rotate-[-2deg] bg-yellow-100 px-4 py-2 shadow-sm border border-yellow-200 handwriting text-2xl text-gray-700 mt-2">
+                            Reminder: Click image to reveal text 📌
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6 sm:gap-10 pb-10">
+                        <div class="polaroid transform rotate-[-4deg] reveal-elem" onclick="openPhotoModal('assets/images/Picture 1.jpeg', 'Your smile in the mirror brightens up even the quietest afternoons. Keep shining, Cangkongosorus bading dong. 🌸', this)">
+                            <div class="washi-tape washi-blue"></div>
+                            <div class="w-full h-32 sm:h-48 bg-gray-200 overflow-hidden relative rounded-sm">
+                                <img src="Picture 1.jpeg" onerror="this.onerror=null; this.src='./Picture 1.jpeg';" alt="Memory 1" class="w-full h-full object-cover">
+                            </div>
+                            <p class="handwriting text-center mt-3 text-xl text-gray-600">Bading dong🙀</p>
+                        </div>
+
+                        <div class="polaroid transform rotate-[3deg] translate-y-6 reveal-elem" onclick="openPhotoModal('assets/images/Picture 2.jpeg', 'Every little moment, every reflection... it\'s all part of your beautiful story. You\'re doing amazing! Sakadung kading padung ding!! ✨', this)">
+                            <div class="washi-tape washi-peach"></div>
+                            <div class="w-full h-32 sm:h-48 bg-gray-200 overflow-hidden relative rounded-sm">
+                                <img src="assets/images/Picture 2.jpeg" onerror="this.onerror=null; this.src='./Picture 2.jpeg';" alt="Memory 2" class="w-full h-full object-cover">
+                            </div>
+                            <p class="handwriting text-center mt-3 text-xl text-gray-600">Sakadung kading padung ding 😺</p>
+                        </div>
+
+                        <div class="polaroid transform rotate-[5deg] reveal-elem" onclick="openPhotoModal('assets/images/Picture 3.jpg', 'Even when things get a bit overwhelming and you need to hide your face, remember it\'s okay to rest. You\'ve been doing your best! Pagod yarn?💤', this)">
+                            <div class="washi-tape washi-sage"></div>
+                            <div class="w-full h-32 sm:h-48 bg-gray-200 overflow-hidden relative rounded-sm">
+                                <img src="assets/images/Picture 3.jpg" onerror="this.onerror=null; this.src='./Picture 3.jpg';" alt="Memory 3" class="w-full h-full object-cover">
+                            </div>
+                            <p class="handwriting text-center mt-3 text-xl text-gray-600">Sleep well 💤</p>
+                        </div>
+
+                        <div class="polaroid transform rotate-[-2deg] translate-y-4 reveal-elem" onclick="openPhotoModal('assets/images/Picture 4.jpg', 'That playful energy and bright spirit! Never lose that wonderful spark. Happy August! Aw aw aw!', this)">
+                            <div class="washi-tape"></div>
+                            <div class="w-full h-32 sm:h-48 bg-gray-200 overflow-hidden relative rounded-sm">
+                                <img src="assets/images/Picture 4.jpg" onerror="this.onerror=null; this.src='./Picture 4.jpg';" alt="Memory 4" class="w-full h-full object-cover">
+                            </div>
+                            <p class="handwriting text-center mt-3 text-xl text-gray-600">iss, lol, aww 🥰</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center mt-8">
+                        <svg class="collectible-item pulse-glow w-10 h-10" data-id="3" viewBox="0 0 24 24" fill="#FFD700" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="#E6BE00" stroke-width="1"/>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Wish Garden & Final Collectibles -->
+            <section id="wish-garden" class="py-24 px-6 bg-light-sage relative">
+                <div class="absolute top-0 left-0 w-full overflow-hidden leading-none transform rotate-180">
+                    <svg viewBox="0 0 1440 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20L48 15C96 10 192 0 288 0C384 0 480 10 576 15C672 20 768 20 864 15C960 10 1056 0 1152 0C1248 0 1344 10 1392 15L1440 20V40H1392C1344 40 1248 40 1152 40C1056 40 960 40 864 40C768 40 672 40 576 40C480 40 384 40 288 40C192 40 96 40 48 40H0Z" fill="#FFD1DC"/></svg>
+                </div>
+
+                <div class="max-w-md mx-auto text-center reveal-elem">
+                    <h2 class="text-3xl text-soft-navy mb-4">The Wishing Garden</h2>
+                    <p class="text-gray-600 font-medium mb-10">Look around carefully. Have you found all the glowing stars? Finding them unlocks something special.</p>
+                    
+                    <div class="flex justify-around items-center">
+                        <svg class="collectible-item pulse-glow w-12 h-12" data-id="4" viewBox="0 0 24 24" fill="#FFD700" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="#E6BE00" stroke-width="1"/>
+                        </svg>
+                        
+                        <div class="relative h-20 w-20">
+                            <svg class="w-full h-full absolute bottom-0 animate-float" viewBox="0 0 100 100">
+                                <circle cx="25" cy="40" r="15" fill="#8D6E63"/><circle cx="75" cy="40" r="15" fill="#8D6E63"/><circle cx="50" cy="70" r="40" fill="#BCAAA4"/><circle cx="35" cy="60" r="4" fill="#3E2723"/><circle cx="65" cy="60" r="4" fill="#3E2723"/><path d="M 40 80 Q 50 60 70 70 Q 60 90 40 80 Z" fill="#A5D6A7"/>
+                            </svg>
+                        </div>
+
+                        <svg class="collectible-item pulse-glow w-10 h-10" data-id="5" viewBox="0 0 24 24" fill="#FFD700" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="#E6BE00" stroke-width="1"/>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================================
+                 SECTION: THE LETTER
+                 ============================================== -->
+            <section id="secret-ending" class="hidden min-h-[100dvh] flex flex-col items-center px-6 py-24 relative overflow-hidden" style="background: linear-gradient(to bottom, #fecfef 0%, #ff9a9e 100%);">
+                
+                <div class="max-w-2xl mx-auto z-10 w-full letter-container relative">
+                    
+                    <div class="glassmorphism p-8 md:p-12 rounded-[2rem] shadow-2xl bg-white/80 border-4 border-pink-200 relative">
+                        <div class="absolute -top-5 -left-5 text-3xl animate-float">🌸</div>
+                        <div class="absolute -top-5 -right-5 text-3xl animate-float-delay">🌸</div>
+                        
+                        <p class="handwriting-text letter-line text-center text-3xl mb-4">To My Favorite <span class="text-pink-500">Cangkongosorus</span>,</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌷</span><span>🌸</span><span>🌼</span>
+                        </div>
+
+                        <p class="letter-line">If you're reading this, then welcome to this tiny little corner of the internet. I made this with one hope in mind—that for a few minutes, you'd forget about everything that's weighing on you and simply smile</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌻</span><span>🌺</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">Happy first day of August!!! 🌸</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌸</span><span>🌷</span><span>🌼</span>
+                        </div>
+
+                        <p class="letter-line">There's something I've always wanted you to know.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌼</span><span>🌻</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">I don't think you realize just how many little things make you... you.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌷</span><span>🌺</span><span>🌼</span>
+                        </div>
+
+                        <p class="letter-line">You're the kind of person who loves baby pink because it somehow matches the softness of your heart. The kind of person who gets excited over cute things, cafés, pastries, pink drinks , chocolates, Chucky, Piattos, cookies and cream, C2 Green Tea, chicken curry, lilies, stuffed toys 🧸, cats 🐈,lion cubs HAHAHAHHA and the simple joy of spending time with the people you love. You have this quiet happiness about you that doesn't ask for attention—it simply exists, and somehow makes everything around it feel lighter.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌸</span><span>🌻</span><span>🌷</span>
+                        </div>
+
+                        <p class="letter-line">You're funny in the most unexpected ways. Your humor catches people off guard, and I don't think you even realize how contagious your laugh is. Sometimes it's the smallest "Aww" "lol" or "Ihhh" that somehow becomes my favorite part of the conversation. Even your soft voice has this calming warmth that makes everything feel slower and quieter, like the world decided to lower its volume for a while.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌺</span><span>🌼</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">You probably don't notice these things because they're just normal to you.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌷</span><span>🌸</span><span>🌻</span>
+                        </div>
+
+                        <p class="letter-line">But someone does.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌼</span><span>🌺</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">Someone noticed the way your eyes light up when you're genuinely happy. The way your beautiful handwriting somehow feels as organized as the thoughts you try so hard to keep together. The way your long silky hair moves when you walk. Your braces. Your personalized eyebrows. Your adorable height. Your cute outfits. Your dangerously pretty smile. Those pinchable cheeks. Even the little expressions you make without realizing it.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌸</span><span>🌷</span><span>🌼</span>
+                        </div>
+
+                        <p class="letter-line">Those are the little things that make you unforgettable. ✨</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌻</span><span>🌺</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">I know you're hardworking.<br>
+                        I know you're smart.<br>
+                        I know you're always trying to become a better version of yourself.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌷</span><span>🌼</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line font-bold text-soft-navy">And I hope you know... you don't have to earn your worth by exhausting yourself.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌸</span><span>🌻</span><span>🌺</span>
+                        </div>
+
+                        <p class="letter-line">You've already come so far.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌼</span><span>🌷</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">I know there are days when you compare yourself to other people.<br>
+                        Days when your own mind becomes louder than everyone else's voices.<br>
+                        Days when your past quietly follows behind you.<br>
+                        Days when you don't really know how to explain what's going on inside your head.<br>
+                        Days when you disappear because processing everything feels easier than trying to find the right words.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌺</span><span>🌸</span><span>🌻</span>
+                        </div>
+
+                        <p class="letter-line">I hope that on those days, you remember this.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌷</span><span>🌼</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line italic">You are not behind.<br>
+                        You are not less than anyone else.<br>
+                        You are not difficult to understand.<br>
+                        You are not difficult to care about.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌸</span><span>🌻</span><span>🌺</span>
+                        </div>
+
+                        <p class="letter-line">Healing isn't supposed to be fast.<br>
+                        Growth isn't supposed to be perfect.<br>
+                        You're allowed to take your time.<br>
+                        You're allowed to rest.<br>
+                        You're allowed to have quiet days.<br>
+                        You're allowed to cry.<br>
+                        You're allowed to not have everything figured out.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌼</span><span>🌷</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">I know crowded places drain you.<br>
+                        I know the heat makes you grumpy enough that you'd rather wait than walk home under the sun.<br>
+                        I know you don't like repeating yourself, and when people don't hear you, you end up saying, "Wala."<br>
+                        I know spicy food is your enemy.<br>
+                        I know loud places aren't really your thing.<br>
+                        I know you value your own little uniqueness, whether it's something as simple as your perfume or the things that make you feel like yourself.<br>
+                        I know you hate making people wait.<br>
+                        I know you stay quiet when you're angry.<br>
+                        I know things feel overwhelming when life starts slipping out of your control and even with all of those things i still want to know more about you I'm greedy noh? HAHAHAHA</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌺</span><span>🌸</span><span>🌻</span>
+                        </div>
+
+                        <p class="letter-line text-pastel-pink font-bold text-xl">But despite all of that...</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌷</span><span>🌼</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">You still choose kindness.<br>
+                        You still choose patience.<br>
+                        You still choose to share.<br>
+                        You still choose to care for the people around you.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌸</span><span>🌻</span><span>🌺</span>
+                        </div>
+
+                        <p class="letter-line">That's one of the many reasons you're so special and one of the many reasons why i want to risk a part of me for you.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌼</span><span>🌷</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">Please don't be so hard on yourself. I know you probably notice every mistake you make before anyone else does. I know your own mind can be your toughest critic. But I wish you could see yourself through the eyes of the people who genuinely care about you.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌺</span><span>🌸</span><span>🌻</span>
+                        </div>
+
+                        <p class="letter-line">You'd realize you're already enough.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌷</span><span>🌼</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">Not because you're perfect. But because you're you.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌸</span><span>🌻</span><span>🌺</span>
+                        </div>
+
+                        <p class="letter-line">Thank you for every conversation.<br>
+                        Thank you for every laugh.<br>
+                        Thank you for every little moment that probably felt ordinary to you but became a happy memory for someone else and for me too thank you cang.<br>
+                        Thank you for reminding people that softness is still a strength and not a weakness that should be taken for granted.<br>
+                        Thank you for showing that kindness doesn't make someone weak.<br>
+                        Thank you for continuing to grow even when growth is difficult and even if things doesn't go your way .</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌼</span><span>🌷</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">And if life ever feels heavy again... Please don't carry everything alone i'm here. The strongest people aren't the ones who never ask for help. They're the ones who eventually realize they don't have to fight every battle by themselves.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌺</span><span>🌸</span><span>🌻</span>
+                        </div>
+
+                        <p class="letter-line">I hope one day you become so proud of yourself that comparing yourself to anyone else doesn't even cross your mind anymore.<br>
+                        I hope your smile becomes something you wear more often than your worries.<br>
+                        I hope your heart finally finds the peace it's been searching for.<br>
+                        I hope you laugh until your stomach hurts.<br>
+                        I hope every café visit becomes another happy memory and not a way to escape the problems you face.<br>
+                        I hope every lily reminds you that beautiful things bloom in their own time. Take your time.<br>
+                        I hope every cat and capybara still manages to make you smile.<br>
+                        I hope every August and every single months be gentle with your soft heart personality.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌷</span><span>🌼</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line text-soft-navy font-semibold">And I hope that whenever life convinces you that you're not enough... you'll come back here... read this again... and remember that someone once and always will be as long as im here or anywhere in the world i hope that you know that we cared and i cared enough to notice all the little things that make you, you stay strong Ms.Independet 🩷.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌸</span><span>🌻</span><span>🌺</span>
+                        </div>
+
+                        <p class="letter-line">Because those little things were never little at all.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌼</span><span>🌷</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">They were the reason this place exists.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌺</span><span>🌸</span><span>🌻</span>
+                        </div>
+
+                        <p class="letter-line">So keep smiling.<br>
+                        Keep laughing.<br>
+                       Keep being you.<br>
+                        Keep learning.<br>
+                        Keep loving your family.<br>
+                        Keep enjoying your cafés, your pastries, your pink drinks, your cats, your silly jokes, your quiet afternoons, your cute collections, and every tiny thing that makes your heart happy I hope to be one of those reasons 🌷.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌷</span><span>🌼</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">The world doesn't need you to become someone else. It simply needs more of the person you've always been.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌸</span><span>🌻</span><span>🌺</span>
+                        </div>
+
+                        <p class="letter-line font-bold text-xl text-pink-400">Thank you for existing, Cangkongosorus.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌼</span><span>🌷</span><span>🌸</span>
+                        </div>
+
+                        <p class="letter-line">Happy August. May this month be gentle with your heart, kind to your mind, and full of reasons to smile.</p>
+                        
+                        <div class="floral-divider letter-line">
+                            <span>🌺</span><span>🌸</span><span>🌻</span>
+                        </div>
+
+                        <p class="letter-line">And if someday you forget how wonderful you are... this little corner of August will always be here to remind you. And if I'm still here I'll always be your go to wingman lav yaaaaaaaaaa 💜 <strong>Lye.</strong> </p>
+                        
+                        <!-- Stardust Button to reveal Magical Garden -->
+                        <div class="text-center mt-10 letter-line">
+                            <button id="reveal-garden-btn" onclick="revealMagicalGarden()" class="bg-gradient-to-r from-pink-400 to-purple-400 text-white font-fredoka text-lg py-3 px-8 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all animate-bounce">
+                                ✨ A bit of stardust for you my pretty princess Penelope ✨
+                            </button>
+                        </div>
+
+                        <!-- End Mascots Waving -->
+                        <div class="flex justify-center gap-4 mt-8 pb-4 letter-line">
+                            <svg class="w-16 h-16 animate-float" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="#FFB067"/><circle cx="50" cy="50" r="30" fill="#FFE0B2"/><path d="M 35 45 Q 40 40 45 45" fill="none" stroke="#5D4037" stroke-width="3" stroke-linecap="round"/><path d="M 65 45 Q 60 40 55 45" fill="none" stroke="#5D4037" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="52" r="3" fill="#D84315"/><path d="M45 58 Q50 63 55 58" fill="none" stroke="#5D4037" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <svg class="w-16 h-16 animate-float-delay" viewBox="0 0 100 100">
+                                <rect x="25" y="35" width="50" height="45" rx="20" fill="#A1887F"/><path d="M 35 50 Q 40 45 45 50" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/><path d="M 65 50 Q 60 45 55 50" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/><rect x="45" y="58" width="10" height="6" rx="3" fill="#3E2723"/>
+                            </svg>
+                            <svg class="w-16 h-16 animate-float-fast" viewBox="0 0 100 100">
+                                <circle cx="50" cy="55" r="35" fill="#BCAAA4"/><circle cx="50" cy="65" r="15" fill="#EFEBE9"/><path d="M 35 48 Q 40 43 45 48" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/><path d="M 65 48 Q 60 43 55 48" fill="none" stroke="#3E2723" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="60" r="4" fill="#3E2723"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <svg class="cloud" style="top: 20%; width: 140px; animation-duration: 45s;" viewBox="0 0 24 24" fill="#FFF" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 17.5C4.01472 17.5 2 15.4853 2 13C2 10.5147 4.01472 8.5 6.5 8.5C6.83759 8.5 7.1664 8.53723 7.48161 8.60811C8.28318 5.48003 11.1444 3 14.5 3C18.6421 3 22 6.35786 22 10.5C22 10.8267 21.9791 11.1485 21.9388 11.4636C22.5694 12.0628 23 12.9234 23 13.875C23 15.877 21.377 17.5 19.375 17.5H6.5Z" opacity="0.4"/></svg>
+
+            </section>
+
+            <!-- ==============================================
+                 SECTION: MAGICAL NIGHT GARDEN (Grand Finale)
+                 ============================================== -->
+            <section id="magical-night-garden" class="hidden not-loaded w-full h-[100dvh]">
+                <div class="absolute top-10 left-1/2 -translate-x-1/2 z-50 text-center w-full px-4">
+                    <p class="handwriting text-white text-4xl opacity-90 animate-pulse drop-shadow-lg mb-4">A magical garden, blooming just for you... ✨</p>
+                    <p class="text-white/80 text-sm font-nunito mb-4">Tap the glowing petals below for encouraging words! 👇</p>
+                    
+                    <!-- Three Interactive Petals -->
+                    <div class="flex justify-center gap-6 mt-2">
+                        <div onclick="showPetalMessage(0)" class="cursor-pointer bg-pink-500/80 hover:bg-pink-400 text-white font-fredoka px-4 py-2 rounded-full shadow-lg border border-pink-300 transform hover:scale-110 transition-all">
+                            🌷 Petal 1
+                        </div>
+                        <div onclick="showPetalMessage(1)" class="cursor-pointer bg-purple-500/80 hover:bg-purple-400 text-white font-fredoka px-4 py-2 rounded-full shadow-lg border border-purple-300 transform hover:scale-110 transition-all">
+                            🌸 Petal 2
+                        </div>
+                        <div onclick="showPetalMessage(2)" class="cursor-pointer bg-teal-500/80 hover:bg-teal-400 text-white font-fredoka px-4 py-2 rounded-full shadow-lg border border-teal-300 transform hover:scale-110 transition-all">
+                            🌼 Petal 3
+                        </div>
+                    </div>
+                </div>
+
+                <div class="night"></div>
+                <div class="flowers">
+                    <div class="flower flower--1">
+                        <div class="flower__leafs flower__leafs--1">
+                            <div class="flower__leaf flower__leaf--1"></div>
+                            <div class="flower__leaf flower__leaf--2"></div>
+                            <div class="flower__leaf flower__leaf--3"></div>
+                            <div class="flower__leaf flower__leaf--4"></div>
+                            <div class="flower__white-circle"></div>
+
+                            <div class="flower__light flower__light--1"></div>
+                            <div class="flower__light flower__light--2"></div>
+                            <div class="flower__light flower__light--3"></div>
+                            <div class="flower__light flower__light--4"></div>
+                            <div class="flower__light flower__light--5"></div>
+                            <div class="flower__light flower__light--6"></div>
+                            <div class="flower__light flower__light--7"></div>
+                            <div class="flower__light flower__light--8"></div>
+                        </div>
+                        <div class="flower__line">
+                            <div class="flower__line__leaf flower__line__leaf--1"></div>
+                            <div class="flower__line__leaf flower__line__leaf--2"></div>
+                            <div class="flower__line__leaf flower__line__leaf--3"></div>
+                            <div class="flower__line__leaf flower__line__leaf--4"></div>
+                            <div class="flower__line__leaf flower__line__leaf--5"></div>
+                            <div class="flower__line__leaf flower__line__leaf--6"></div>
+                        </div>
+                    </div>
+
+                    <div class="flower flower--2">
+                        <div class="flower__leafs flower__leafs--2">
+                            <div class="flower__leaf flower__leaf--1"></div>
+                            <div class="flower__leaf flower__leaf--2"></div>
+                            <div class="flower__leaf flower__leaf--3"></div>
+                            <div class="flower__leaf flower__leaf--4"></div>
+                            <div class="flower__white-circle"></div>
+
+                            <div class="flower__light flower__light--1"></div>
+                            <div class="flower__light flower__light--2"></div>
+                            <div class="flower__light flower__light--3"></div>
+                            <div class="flower__light flower__light--4"></div>
+                            <div class="flower__light flower__light--5"></div>
+                            <div class="flower__light flower__light--6"></div>
+                            <div class="flower__light flower__light--7"></div>
+                            <div class="flower__light flower__light--8"></div>
+                        </div>
+                        <div class="flower__line">
+                            <div class="flower__line__leaf flower__line__leaf--1"></div>
+                            <div class="flower__line__leaf flower__line__leaf--2"></div>
+                            <div class="flower__line__leaf flower__line__leaf--3"></div>
+                            <div class="flower__line__leaf flower__line__leaf--4"></div>
+                        </div>
+                    </div>
+
+                    <div class="flower flower--3">
+                        <div class="flower__leafs flower__leafs--3">
+                            <div class="flower__leaf flower__leaf--1"></div>
+                            <div class="flower__leaf flower__leaf--2"></div>
+                            <div class="flower__leaf flower__leaf--3"></div>
+                            <div class="flower__leaf flower__leaf--4"></div>
+                            <div class="flower__white-circle"></div>
+
+                            <div class="flower__light flower__light--1"></div>
+                            <div class="flower__light flower__light--2"></div>
+                            <div class="flower__light flower__light--3"></div>
+                            <div class="flower__light flower__light--4"></div>
+                            <div class="flower__light flower__light--5"></div>
+                            <div class="flower__light flower__light--6"></div>
+                            <div class="flower__light flower__light--7"></div>
+                            <div class="flower__light flower__light--8"></div>
+                        </div>
+                        <div class="flower__line">
+                            <div class="flower__line__leaf flower__line__leaf--1"></div>
+                            <div class="flower__line__leaf flower__line__leaf--2"></div>
+                            <div class="flower__line__leaf flower__line__leaf--3"></div>
+                            <div class="flower__line__leaf flower__line__leaf--4"></div>
+                        </div>
+                    </div>
+
+                    <div class="grow-ans" style="--d:1.2s">
+                        <div class="flower__g-long">
+                            <div class="flower__g-long__top"></div>
+                            <div class="flower__g-long__bottom"></div>
+                        </div>
+                    </div>
+
+                    <div class="growing-grass">
+                        <div class="flower__grass flower__grass--1">
+                            <div class="flower__grass--top"></div>
+                            <div class="flower__grass--bottom"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+                            <div class="flower__grass__overlay"></div>
+                        </div>
+                    </div>
+
+                    <div class="growing-grass">
+                        <div class="flower__grass flower__grass--2">
+                            <div class="flower__grass--top"></div>
+                            <div class="flower__grass--bottom"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--1"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--2"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--3"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--4"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--5"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--6"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--7"></div>
+                            <div class="flower__grass__leaf flower__grass__leaf--8"></div>
+                            <div class="flower__grass__overlay"></div>
+                        </div>
+                    </div>
+
+                    <div class="grow-ans" style="--d:2.4s">
+                        <div class="flower__g-right flower__g-right--1">
+                            <div class="leaf"></div>
+                        </div>
+                    </div>
+
+                    <div class="grow-ans" style="--d:2.8s">
+                        <div class="flower__g-right flower__g-right--2">
+                            <div class="leaf"></div>
+                        </div>
+                    </div>
+
+                    <div class="grow-ans" style="--d:2.8s">
+                        <div class="flower__g-front">
+                            <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--1">
+                                <div class="flower__g-front__leaf"></div>
+                            </div>
+                            <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--2">
+                                <div class="flower__g-front__leaf"></div>
+                            </div>
+                            <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--3">
+                                <div class="flower__g-front__leaf"></div>
+                            </div>
+                            <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--4">
+                                <div class="flower__g-front__leaf"></div>
+                            </div>
+                            <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--5">
+                                <div class="flower__g-front__leaf"></div>
+                            </div>
+                            <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--6">
+                                <div class="flower__g-front__leaf"></div>
+                            </div>
+                            <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--7">
+                                <div class="flower__g-front__leaf"></div>
+                            </div>
+                            <div class="flower__g-front__leaf-wrapper flower__g-front__leaf-wrapper--8">
+                                <div class="flower__g-front__leaf"></div>
+                            </div>
+                            <div class="flower__g-front__line"></div>
+                        </div>
+                    </div>
+
+                    <div class="grow-ans" style="--d:3.2s">
+                        <div class="flower__g-fr">
+                            <div class="leaf"></div>
+                            <div class="flower__g-fr__leaf flower__g-fr__leaf--1"></div>
+                            <div class="flower__g-fr__leaf flower__g-fr__leaf--2"></div>
+                            <div class="flower__g-fr__leaf flower__g-fr__leaf--3"></div>
+                            <div class="flower__g-fr__leaf flower__g-fr__leaf--4"></div>
+                            <div class="flower__g-fr__leaf flower__g-fr__leaf--5"></div>
+                            <div class="flower__g-fr__leaf flower__g-fr__leaf--6"></div>
+                            <div class="flower__g-fr__leaf flower__g-fr__leaf--7"></div>
+                            <div class="flower__g-fr__leaf flower__g-fr__leaf--8"></div>
+                        </div>
+                    </div>
+
+                    <div class="long-g long-g--0">
+                        <div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div>
+                        <div class="grow-ans" style="--d:2.2s"><div class="leaf leaf--1"></div></div>
+                        <div class="grow-ans" style="--d:3.4s"><div class="leaf leaf--2"></div></div>
+                        <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+                    </div>
+                    <div class="long-g long-g--1">
+                        <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--0"></div></div>
+                        <div class="grow-ans" style="--d:3.8s"><div class="leaf leaf--1"></div></div>
+                        <div class="grow-ans" style="--d:4s"><div class="leaf leaf--2"></div></div>
+                        <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--3"></div></div>
+                    </div>
+                    <div class="long-g long-g--2">
+                        <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+                        <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+                        <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--2"></div></div>
+                        <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--3"></div></div>
+                    </div>
+                    <div class="long-g long-g--3">
+                        <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+                        <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+                        <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+                        <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+                    </div>
+                    <div class="long-g long-g--4">
+                        <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+                        <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+                        <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+                        <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+                    </div>
+                    <div class="long-g long-g--5">
+                        <div class="grow-ans" style="--d:4s"><div class="leaf leaf--0"></div></div>
+                        <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--1"></div></div>
+                        <div class="grow-ans" style="--d:3s"><div class="leaf leaf--2"></div></div>
+                        <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+                    </div>
+                    <div class="long-g long-g--6">
+                        <div class="grow-ans" style="--d:4.2s"><div class="leaf leaf--0"></div></div>
+                        <div class="grow-ans" style="--d:4.4s"><div class="leaf leaf--1"></div></div>
+                        <div class="grow-ans" style="--d:4.6s"><div class="leaf leaf--2"></div></div>
+                        <div class="grow-ans" style="--d:4.8s"><div class="leaf leaf--3"></div></div>
+                    </div>
+                    <div class="long-g long-g--7">
+                        <div class="grow-ans" style="--d:3s"><div class="leaf leaf--0"></div></div>
+                        <div class="grow-ans" style="--d:3.2s"><div class="leaf leaf--1"></div></div>
+                        <div class="grow-ans" style="--d:3.5s"><div class="leaf leaf--2"></div></div>
+                        <div class="grow-ans" style="--d:3.6s"><div class="leaf leaf--3"></div></div>
+                    </div>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- ==============================================
+         PHOTO MODAL
+         ============================================== -->
+    <div id="photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-white/40 modal-blur opacity-0 transition-opacity duration-500">
+        <div class="relative max-w-sm w-full mx-6 flex flex-col items-center">
+            
+            <div class="relative">
+                <img id="modal-img" src="" class="rounded-xl shadow-2xl transform scale-95 transition-transform duration-500 border-4 border-white max-h-[50vh] object-contain bg-gray-100">
+                <div class="absolute -top-6 -left-6 text-3xl animate-float-fast">🌸</div>
+                <div class="absolute -bottom-6 -right-6 text-3xl animate-float">✨</div>
+            </div>
+
+            <div id="modal-text" class="mt-6 p-6 glassmorphism rounded-2xl shadow-xl text-center font-nunito text-gray-700 font-semibold opacity-0 translate-y-4 transition-all duration-700 delay-200">
+            </div>
+            
+            <button id="modal-close" class="mt-6 px-8 py-3 bg-white text-pastel-pink border-2 border-pastel-pink rounded-full font-bold shadow-soft hover:bg-pastel-pink hover:text-white active:scale-95 transition-all">
+                Close 🤍
+            </button>
+        </div>
+    </div>
+
+    <!-- ==============================================
+         JAVASCRIPT LOGIC
+         ============================================== -->
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.4;
+        let isMusicPlaying = false;
+        
+        function toggleMusic() {
+            const icon = document.getElementById('music-icon');
+            if(isMusicPlaying) {
+                bgMusic.pause();
+                icon.classList.remove('animate-spin-slow');
+                icon.classList.add('opacity-50');
+            } else {
+                bgMusic.play().catch(e => console.log("Audio play failed"));
+                icon.classList.add('animate-spin-slow');
+                icon.classList.remove('opacity-50');
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playChime() {
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = 'sine';
+            const freq = 600 + Math.random() * 400;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + 1.2);
+        }
+
+        const toastMessages = [
+            "Good morning Good Evening Good Night, Cangkongosorus. 🌸",
+            "Drink some water! 💧",
+            "You've been doing your best. 🧸",
+            "Take a little break. ☕",
+            "Today's mission: Enjoy the little things. ✨",
+            "Achievement Unlocked: You made it to August. 🥇"
+        ];
+
+        function showRandomToast() {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerText = toastMessages[Math.floor(Math.random() * toastMessages.length)];
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+
+        function createSparkles(e, count = 5) {
+            for(let i=0; i<count; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = (e.clientX || e.touches?.[0]?.clientX || window.innerWidth/2) + 'px';
+                sparkle.style.top = (e.clientY || e.touches?.[0]?.clientY || window.innerHeight/2) + 'px';
+                const colors = ['#FFD700', '#FFB6C1', '#87CEFA'];
+                sparkle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1500);
+            }
+        }
+
+        document.body.addEventListener('click', (e) => {
+            if(Math.random() > 0.5) createSparkles(e, 2);
+        });
+
+        const totalCollectibles = 5;
+        let collected = new Set();
+        const collectibleUI = document.getElementById('collectible-ui');
+        const starCountText = document.getElementById('star-count');
+        const secretEnding = document.getElementById('secret-ending');
+        const magicalNightGarden = document.getElementById('magical-night-garden');
+
+        document.querySelectorAll('.collectible-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const id = this.getAttribute('data-id');
+                
+                if(!collected.has(id)) {
+                    collected.add(id);
+                    playChime();
+                    createSparkles(e, 8);
+                    
+                    starCountText.innerText = `${collected.size}/${totalCollectibles}`;
+                    gsap.to(this, { scale: 0, opacity: 0, duration: 0.3, ease: "back.in(1.7)" });
+                    
+                    if(collected.size === 1) {
+                        gsap.to(collectibleUI, { y: 0, opacity: 1, duration: 0.5, ease: "bounce.out" });
+                    }
+
+                    if(collected.size === totalCollectibles) {
+                        unlockSecretEnding();
+                    }
+                }
+            });
+        });
+
+        function unlockSecretEnding() {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast show';
+            toast.style.background = '#FFD1DC';
+            toast.innerText = "✨ A letter just arrived for you! Scroll down. ✨";
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 5000);
+
+            gsap.to(collectibleUI, { y: -50, opacity: 0, duration: 0.5, delay: 2 });
+            
+            // Reveal secret ending
+            secretEnding.classList.remove('hidden');
+            ScrollTrigger.refresh();
+
+            gsap.utils.toArray('.letter-line').forEach((line) => {
+                gsap.fromTo(line, 
+                    { y: 30, opacity: 0 },
+                    {
+                        y: 0, 
+                        opacity: 1,
+                        duration: 1.2,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: line,
+                            start: "top 90%",
+                            toggleActions: "play none none none"
+                        }
+                    }
+                );
+            });
+        }
+
+        // Reveal Magical Garden when clicking "A bit of stardust..." button
+        window.revealMagicalGarden = function() {
+            playChime();
+            magicalNightGarden.classList.remove('hidden');
+            magicalNightGarden.classList.remove('not-loaded');
+            magicalNightGarden.scrollIntoView({ behavior: 'smooth' });
+            createSparkles({ clientX: window.innerWidth/2, clientY: window.innerHeight/2 }, 20);
+        }
+
+        const petalMessages = [
+            "🌸 Petal 1: You are infinitely stronger, braver, and more wonderful than you give yourself credit for, Princess Penelope. Keep smiling!",
+            "🌷 Petal 2: Even on stormy days, your gentle heart brings so much warmth and light to everyone around you. Take all the rest you need!",
+            "🌼 Petal 3: Never forget how deeply loved and appreciated you are. You make this world immeasurably brighter just by existing!"
+        ];
+
+        window.showPetalMessage = function(index) {
+            playChime();
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast show';
+            toast.style.background = '#FFF5EE';
+            toast.style.borderColor = '#FFB6C1';
+            toast.innerText = petalMessages[index];
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 5000);
+        }
+
+        const modal = document.getElementById('photo-modal');
+        const modalImg = document.getElementById('modal-img');
+        const modalText = document.getElementById('modal-text');
+        const modalClose = document.getElementById('modal-close');
+
+        window.openPhotoModal = function(imageSrc, text, el) {
+            playChime();
+            modalImg.src = imageSrc;
+            modalImg.onerror = function() {
+                const filename = imageSrc.split('/').pop();
+                this.src = './' + filename;
+                this.onerror = null; 
+            };
+            modalText.innerText = text;
+            modal.classList.remove('hidden');
+            modal.style.display = 'flex';
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+            modalImg.classList.remove('scale-95');
+            modalImg.classList.add('scale-100');
+            modalText.classList.remove('opacity-0', 'translate-y-4');
+            modalText.classList.add('opacity-100', 'translate-y-0');
+            createSparkles({ clientX: window.innerWidth/2, clientY: window.innerHeight/2 }, 15);
+        };
+
+        function closePhotoModal() {
+            modal.classList.add('opacity-0');
+            modalImg.classList.remove('scale-100');
+            modalImg.classList.add('scale-95');
+            modalText.classList.remove('opacity-100', 'translate-y-0');
+            modalText.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }, 500);
+        }
+
+        modalClose.addEventListener('click', (e) => { e.stopPropagation(); closePhotoModal(); });
+
+        document.getElementById('start-btn').addEventListener('click', () => {
+            playChime();
+            if(audioCtx.state === 'suspended') audioCtx.resume();
+            
+            gsap.to(document.getElementById('music-toggle'), { y: 0, opacity: 1, duration: 0.5, ease: "bounce.out" });
+            if(!isMusicPlaying) { toggleMusic(); }
+            
+            setInterval(showRandomToast, 25000);
+
+            const journey = document.getElementById('journey');
+            journey.classList.remove('hidden');
+            document.getElementById('welcome-garden').scrollIntoView({ behavior: 'smooth' });
+
+            gsap.utils.toArray('.reveal-elem').forEach(elem => {
+                gsap.fromTo(elem, 
+                    { y: 50, opacity: 0 },
+                    {
+                        y: 0, 
+                        opacity: 1,
+                        duration: 1,
+                        ease: "power2.out",
+                        scrollTrigger: { trigger: elem, start: "top 85%", toggleActions: "play none none none" }
+                    }
+                );
+            });
+        });
+    </script>
+</body>
+</html>
+
